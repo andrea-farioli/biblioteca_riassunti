@@ -7,10 +7,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,650&family=Instrument+Sans:wght@400;600&display=swap">
 <style>
 /* layout: indice a sinistra, pagina di lettura a destra; una colonna sul telefono */
-:root{color-scheme:light;--bg:#f3f5f6;--sheet:#fff;--ink:#17222b;--muted:#56656f;--line:#d8dfe3;--accent:#0f5e73;--soft:#e4eff2;
+:root{color-scheme:dark;--bg:#121212;--sheet:#1b1b1b;--ink:#e6e6e6;--muted:#a6a6a6;--line:#333333;--accent:#7cc7da;--soft:#262626;
 --read:"Literata",Georgia,serif;--ui:"Instrument Sans",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10171c;--sheet:#172127;--ink:#e3eaed;--muted:#9badb6;--line:#2b3a43;--accent:#7cc7da;--soft:#1d333b}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#10171c;--sheet:#172127;--ink:#e3eaed;--muted:#9badb6;--line:#2b3a43;--accent:#7cc7da;--soft:#1d333b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--ui)}
 a{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -22,9 +20,6 @@ a{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-off
 aside{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
 aside h1{font:650 22px/1.2 var(--read);margin:0}
 #q{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--sheet);color:var(--ink);font:inherit}
-.filters{display:flex;flex-wrap:wrap;gap:6px}
-.filters button{font:inherit;font-size:13px;padding:4px 11px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--muted);cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--sheet)}
 #list{display:flex;flex-direction:column;gap:4px}
 #list a{display:block;padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--ink);line-height:1.35}
 #list a[aria-current="true"]{background:var(--soft)}
@@ -49,12 +44,6 @@ dt{font:650 17px var(--read)}dd{margin:4px 0 0;font:400 16px/1.6 var(--read)}
 <aside>
   <h1>Biblioteca dei riassunti</h1>
   <input id="q" type="search" placeholder="Cerca nei riassunti" aria-label="Cerca nei riassunti">
-  <div class="filters" role="group" aria-label="Tipo di fonte">
-    <button type="button" data-f="" aria-pressed="true">Tutti</button>
-    <button type="button" data-f="Testo" aria-pressed="false">Testo</button>
-    <button type="button" data-f="Audio" aria-pressed="false">Audio</button>
-    <button type="button" data-f="Video" aria-pressed="false">Video</button>
-  </div>
   <nav id="list" aria-label="Elenco dei riassunti"></nav>
   <p id="none" hidden>Nessun riassunto da mostrare.</p>
 </aside>
@@ -62,7 +51,7 @@ dt{font:650 17px var(--read)}dd{margin:4px 0 0;font:400 16px/1.6 var(--read)}
 <!-- Un <article> per ogni fonte, il più recente in alto. Modello:
 <article id="titolo-breve" data-type="Testo" data-date="1 gennaio 2027" lang="it">
 <div class="col">
-  <p class="meta">Testo · Testata · Autore · Data · <a href="URL" target="_blank" rel="noopener">Leggi la fonte</a></p>
+  <p class="meta">Testata · Autore · Data · <a href="URL" target="_blank" rel="noopener">Leggi la fonte</a></p>
   <h2>Titolo</h2>
   <h3>Riassunto</h3>
   <div class="prose"><p>Testo.</p></div>
@@ -74,7 +63,7 @@ dt{font:650 17px var(--read)}dd{margin:4px 0 0;font:400 16px/1.6 var(--read)}
 -->
 <article id="concerto-capodanno-sokhiev" data-type="Testo" data-date="1 gennaio 2027" lang="it">
 <div class="col">
-  <p class="meta">Testo · La Provincia di Varese · Redazione · 1 gennaio 2027 · <a href="https://www.laprovinciadivarese.it/vienna-gli-applausi-salutano-il-grande-debutto-del-russo-sokhiev-al-concerto-di-capodanno-e-archiviano-le-polemiche-416426/" target="_blank" rel="noopener">Leggi la fonte</a></p>
+  <p class="meta">La Provincia di Varese · Redazione · 1 gennaio 2027 · <a href="https://www.laprovinciadivarese.it/vienna-gli-applausi-salutano-il-grande-debutto-del-russo-sokhiev-al-concerto-di-capodanno-e-archiviano-le-polemiche-416426/" target="_blank" rel="noopener">Leggi la fonte</a></p>
   <h2>Vienna, gli applausi salutano il grande debutto del russo Sokhiev al Concerto di Capodanno e archiviano le polemiche</h2>
   <h3>Riassunto</h3>
   <div class="prose">
@@ -102,7 +91,7 @@ dt{font:650 17px var(--read)}dd{margin:4px 0 0;font:400 16px/1.6 var(--read)}
 </article>
 <article id="italian-wine-heist" data-type="Testo" data-date="26 December 2026" lang="en-GB">
 <div class="col">
-  <p class="meta">Testo · The Guardian · Angela Giuffrida · 26 December 2026 · <a href="https://www.theguardian.com/world/2026/dec/26/great-italian-wine-heist-30000-bottles-crime-marchesi-antinori" target="_blank" rel="noopener">Leggi la fonte</a></p>
+  <p class="meta">The Guardian · Angela Giuffrida · 26 December 2026 · <a href="https://www.theguardian.com/world/2026/dec/26/great-italian-wine-heist-30000-bottles-crime-marchesi-antinori" target="_blank" rel="noopener">Leggi la fonte</a></p>
   <h2>The great Italian wine heist: who stole 30,000 bottles from high-end winery?</h2>
   <h3>Summary</h3>
   <div class="prose">
@@ -130,7 +119,7 @@ dt{font:650 17px var(--read)}dd{margin:4px 0 0;font:400 16px/1.6 var(--read)}
 </article>
 <article id="retirees-poverty-line" data-type="Testo" data-date="28 December 2026" lang="en-GB">
 <div class="col">
-  <p class="meta">Testo · Investopedia · Peter Gratton · 28 December 2026 · <a href="https://www.investopedia.com/how-much-income-retirees-need-to-live-above-the-poverty-line-according-to-census-data-12413151" target="_blank" rel="noopener">Leggi la fonte</a></p>
+  <p class="meta">Investopedia · Peter Gratton · 28 December 2026 · <a href="https://www.investopedia.com/how-much-income-retirees-need-to-live-above-the-poverty-line-according-to-census-data-12413151" target="_blank" rel="noopener">Leggi la fonte</a></p>
   <h2>How Much Income Retirees Need to Live Above the Poverty Line, According to Census Data</h2>
   <h3>Summary</h3>
   <div class="prose">
@@ -161,7 +150,7 @@ dt{font:650 17px var(--read)}dd{margin:4px 0 0;font:400 16px/1.6 var(--read)}
 </article>
 <article id="omega3-immunoterapia" data-type="Testo" data-date="29 dicembre 2026" lang="it">
 <div class="col">
-  <p class="meta">Testo · Il Sole 24 Ore · Federico Mereta · 29 dicembre 2026 · <a href="https://www.ilsole24ore.com/art/tumori-cosi-cibi-ricchi-acidi-grassi-omega-3-aiutano-pattuglie-anticancro-corpo-AJe2WhzC" target="_blank" rel="noopener">Leggi la fonte</a></p>
+  <p class="meta">Il Sole 24 Ore · Federico Mereta · 29 dicembre 2026 · <a href="https://www.ilsole24ore.com/art/tumori-cosi-cibi-ricchi-acidi-grassi-omega-3-aiutano-pattuglie-anticancro-corpo-AJe2WhzC" target="_blank" rel="noopener">Leggi la fonte</a></p>
   <h2>Omega-3 potenziano le cellule dendritiche e migliorano l’efficacia dell’immunoterapia nei tumori polmonari e ovarici</h2>
   <h3>Riassunto</h3>
   <div class="prose">
@@ -190,7 +179,7 @@ dt{font:650 17px var(--read)}dd{margin:4px 0 0;font:400 16px/1.6 var(--read)}
 </article>
 <article id="fondo-nuovi-nati" data-type="Testo" data-date="24 dicembre 2026" lang="it">
 <div class="col">
-  <p class="meta">Testo · Open · Alessandro D'Amato · 24 dicembre 2026 · <a href="https://www.open.online/2026/12/24/fondo-valore-nuovi-nati-gestione-inps-privati/" target="_blank" rel="noopener">Leggi la fonte</a></p>
+  <p class="meta">Open · Alessandro D'Amato · 24 dicembre 2026 · <a href="https://www.open.online/2026/12/24/fondo-valore-nuovi-nati-gestione-inps-privati/" target="_blank" rel="noopener">Leggi la fonte</a></p>
   <h2>Come funziona il fondo per i neonati: «Un affare tra privati»</h2>
   <h3>Riassunto</h3>
   <div class="prose">
@@ -222,18 +211,16 @@ dt{font:650 17px var(--read)}dd{margin:4px 0 0;font:400 16px/1.6 var(--read)}
 </div>
 <script>
 const arts=[...document.querySelectorAll('article')],list=document.getElementById('list'),q=document.getElementById('q'),none=document.getElementById('none');
-let type='';
-const links=arts.map(a=>{const l=document.createElement('a');l.href='#'+a.id;const s=document.createElement('small');s.textContent=a.dataset.type+' · '+a.dataset.date;l.append(s,a.querySelector('h2').textContent);list.append(l);return l});
+const links=arts.map(a=>{const l=document.createElement('a');l.href='#'+a.id;const s=document.createElement('small');s.textContent=a.dataset.date;l.append(s,a.querySelector('h2').textContent);list.append(l);return l});
 function render(){
   const term=q.value.trim().toLowerCase();
-  const ok=arts.map(a=>(!type||a.dataset.type===type)&&a.textContent.toLowerCase().includes(term));
+  const ok=arts.map(a=>a.textContent.toLowerCase().includes(term));
   let cur=arts.findIndex((a,i)=>ok[i]&&'#'+a.id===location.hash);
   if(cur<0)cur=ok.indexOf(true);
   arts.forEach((a,i)=>{a.hidden=i!==cur;links[i].hidden=!ok[i];links[i].style.display=ok[i]?'':'none';links[i].setAttribute('aria-current',i===cur)});
   none.hidden=cur>=0;
 }
 q.addEventListener('input',render);addEventListener('hashchange',render);
-document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{type=b.dataset.f;document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
 render();
 </script>
 </body>
