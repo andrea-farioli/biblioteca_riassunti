@@ -282,9 +282,12 @@ const links=arts.map(a=>{const l=document.createElement('a');l.href='#'+a.id;con
 function render(){
   const term=q.value.trim().toLowerCase();
   const ok=arts.map(a=>a.textContent.toLowerCase().includes(term));
+  // senza ricerca l'elenco mostra solo i 5 riassunti più recenti (i primi nella pagina)
+  const listed=ok.map((v,i)=>v&&(term!==''||i<5));
+  // un link diretto apre anche un riassunto non in elenco
   let cur=arts.findIndex((a,i)=>ok[i]&&'#'+a.id===location.hash);
-  if(cur<0)cur=ok.indexOf(true);
-  arts.forEach((a,i)=>{a.hidden=i!==cur;links[i].hidden=!ok[i];links[i].style.display=ok[i]?'':'none';links[i].setAttribute('aria-current',i===cur)});
+  if(cur<0)cur=listed.indexOf(true);
+  arts.forEach((a,i)=>{a.hidden=i!==cur;links[i].style.display=listed[i]?'':'none';links[i].setAttribute('aria-current',i===cur)});
   none.hidden=cur>=0;
 }
 q.addEventListener('input',render);addEventListener('hashchange',render);
